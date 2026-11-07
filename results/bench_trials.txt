@@ -1,0 +1,30 @@
+=== rr trial 1 ===
+bench: scheduler = Round-Robin, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=200 ticks | cpu_ticks=200 cpu_ms=19808 sched=206 final_queue=0 (ticks per queue: Q0=200 Q1=0 Q2=0)
+[iobound ] pid=5 iterations=20 elapsed=292 ticks | cpu_ticks=2 cpu_ms=320 sched=309 final_queue=0 (ticks per queue: Q0=2 Q1=0 Q2=0)
+bench: total wall time = 295 ticks
+=== mlfq trial 1 ===
+bench: scheduler = MLFQ, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=200 ticks | cpu_ticks=196 cpu_ms=19509 sched=501 final_queue=1 (ticks per queue: Q0=6 Q1=8 Q2=182)
+[iobound ] pid=5 iterations=20 elapsed=14 ticks | cpu_ticks=4 cpu_ms=296 sched=311 final_queue=0 (ticks per queue: Q0=4 Q1=0 Q2=0)
+bench: total wall time = 201 ticks
+=== rr trial 2 ===
+bench: scheduler = Round-Robin, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=203 ticks | cpu_ticks=203 cpu_ms=20103 sched=209 final_queue=0 (ticks per queue: Q0=203 Q1=0 Q2=0)
+[iobound ] pid=5 iterations=20 elapsed=206 ticks | cpu_ticks=2 cpu_ms=314 sched=309 final_queue=0 (ticks per queue: Q0=2 Q1=0 Q2=0)
+bench: total wall time = 209 ticks
+=== mlfq trial 2 ===
+bench: scheduler = MLFQ, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=199 ticks | cpu_ticks=196 cpu_ms=19456 sched=503 final_queue=2 (ticks per queue: Q0=6 Q1=12 Q2=178)
+[iobound ] pid=5 iterations=20 elapsed=46 ticks | cpu_ticks=3 cpu_ms=279 sched=310 final_queue=0 (ticks per queue: Q0=3 Q1=0 Q2=0)
+bench: total wall time = 200 ticks
+=== rr trial 3 ===
+bench: scheduler = Round-Robin, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=194 ticks | cpu_ticks=194 cpu_ms=19196 sched=200 final_queue=0 (ticks per queue: Q0=194 Q1=0 Q2=0)
+[iobound ] pid=5 iterations=20 elapsed=202 ticks | cpu_ticks=0 cpu_ms=293 sched=307 final_queue=0 (ticks per queue: Q0=0 Q1=0 Q2=0)
+bench: total wall time = 204 ticks
+=== mlfq trial 3 ===
+bench: scheduler = MLFQ, 1 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=196 ticks | cpu_ticks=194 cpu_ms=19161 sched=499 final_queue=2 (ticks per queue: Q0=4 Q1=8 Q2=182)
+[iobound ] pid=5 iterations=20 elapsed=25 ticks | cpu_ticks=2 cpu_ms=264 sched=309 final_queue=0 (ticks per queue: Q0=2 Q1=0 Q2=0)
+bench: total wall time = 196 ticks

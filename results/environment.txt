@@ -1,0 +1,8 @@
+date:      Sat Nov  7 06:53:50 PKT 2026
+host:      WIN-2KGR72QSU70
+kernel:    Linux 6.18.33.2-microsoft-standard-WSL2
+cpu model: AMD Ryzen 5 7430U with Radeon Graphics
+cpu cores: 12
+qemu:      QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)
+gcc:       riscv64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+xv6 timer: 1 tick = 100 ms (1,000,000 cycles at 10 MHz)

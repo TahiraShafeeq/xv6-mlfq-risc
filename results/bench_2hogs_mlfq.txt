@@ -1,0 +1,5 @@
+bench: scheduler = MLFQ, 2 cpubound(10000000) + 1 iobound(20) started together
+[cpubound] pid=4 primes=664579 elapsed=388 ticks | cpu_ticks=193 cpu_ms=19213 sched=361 final_queue=2 (ticks per queue: Q0=8 Q1=16 Q2=169)
+[cpubound] pid=5 primes=664579 elapsed=387 ticks | cpu_ticks=194 cpu_ms=19218 sched=332 final_queue=2 (ticks per queue: Q0=8 Q1=16 Q2=170)
+[iobound ] pid=6 iterations=20 elapsed=11 ticks | cpu_ticks=0 cpu_ms=263 sched=307 final_queue=0 (ticks per queue: Q0=0 Q1=0 Q2=0)
+bench: total wall time = 389 ticks

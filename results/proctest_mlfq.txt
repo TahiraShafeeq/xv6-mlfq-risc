@@ -1,0 +1,37 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ proctest long
+proctest: kernel scheduler = MLFQ
+Test 1: getprocinfo basics
+  [PASS] getprocinfo(own pid) succeeds
+  [PASS] returned pid matches getpid()
+  [PASS] returned name is "proctest"
+  [PASS] policy field matches build
+  [PASS] unknown pid returns -1
+  [PASS] pid 0 returns -1
+  [PASS] negative pid returns -1
+  [PASS] bad user pointer returns -1 (no kernel panic)
+Test 2: counters are accurate and monotonic
+  [PASS] cpu_ticks grows while computing
+  [PASS] cpu_ticks grew by about the 3 ticks burned
+  [PASS] cpu_time (exact CPU time) grows
+  [PASS] sched_count never decreases
+  [PASS] sched_count grows after sleeping and being rescheduled
+  [PASS] sum of ticks_at_level[] equals cpu_ticks
+Test 3: new process starts in the highest queue
+  [PASS] forked child starts in queue 0
+Test 4: CPU-bound process is demoted (uses whole slices)
+  [PASS] hog reached the lowest queue (Q2)
+Test 5: process that blocks before its slice ends keeps its priority
+  [PASS] I/O-style process stayed in queue 0 for its whole life
+Test 6: inspecting another process
+  [PASS] parent can read the child's info by pid
+  [PASS] child has accumulated CPU ticks
+  [PASS] busy child has been demoted below Q0
+  [PASS] info for a reaped process is gone (-1)
+Test 7: periodic priority boost (waits up to 140 ticks)
+  [PASS] demoted hog was boosted back to queue 0
+proctest: ALL TESTS PASSED
+$ 

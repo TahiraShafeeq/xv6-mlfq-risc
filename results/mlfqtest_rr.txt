@@ -1,0 +1,26 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ mlfqtest 130
+Scheduler: Round-Robin   (no priority queues, 'Q0' is always shown)
+hog = pid 4, interactive = pid 5
+
+ time |  HOG:  queue cpu_ticks  sched |  INTERACTIVE:  queue cpu_ticks  sched
+------+-------------------------------+----------------------------------------
+    0 |        Q0        0       0 |                Q0        0       0
+   10 |        Q0       10      10 |                Q0        0      10
+   20 |        Q0       20      20 |                Q0        0      20
+   30 |        Q0       30      30 |                Q0        0      30
+   40 |        Q0       40      40 |                Q0        0      40
+   50 |        Q0       50      50 |                Q0        0      50
+   60 |        Q0       60      60 |                Q0        0      60
+   70 |        Q0       70      70 |                Q0        0      70
+   80 |        Q0       80      80 |                Q0        0      80
+   90 |        Q0       90      90 |                Q0        0      90
+  100 |        Q0      100     100 |                Q0        0     100
+  110 |        Q0      110     110 |                Q0        0     110
+  120 |        Q0      120     120 |                Q0        0     120
+  130 |        Q0      130     130 |                Q0        0     130
+done
+$ 
