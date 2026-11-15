@@ -1,0 +1,6 @@
+$ 
+HOST COMMAND: echo test
+
+__XV6_STATUS_cfde6c2a481aca68__=1
+$ 
+HOST FAILURE: guest command failed, status=1: echo test

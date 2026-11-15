@@ -1,0 +1,118 @@
+Namespace(testrex='crash', q=False)
+Test recovery of log
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 70
+log attempt  1
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 189
+log attempt  2
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 312
+log attempt  3
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 435
+log attempt  4
+kill 557
+log attempt  5
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 680
+log attempt  6
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 789
+log attempt  7
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 912
+log attempt  8
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1035
+log attempt  9
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1145
+log attempt  10
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1268
+log attempt  11
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1392
+log attempt  12
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1516
+log attempt  13
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1636
+log attempt  14
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1758
+log attempt  15
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 1881
+log attempt  16
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 2004
+log attempt  17
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+kill 2127
+recovering tail 0 dst 35
+recovering tail 1 dst 47
+recovering tail 2 dst 33
+recovering tail 3 dst 46
+recovering tail 4 dst 1324
+recovering tail 5 dst 1325
+recovering tail 6 dst 1326
+recovering tail 7 dst 1327
+recovering tail 8 dst 1328
+recovering tail 9 dst 1329
+recovering tail 10 dst 1330
+recovering tail 11 dst 1331
+FAIL: match failed ('f5',)

@@ -1,0 +1,4 @@
+$ 
+$ 
+kill process group 7
+PASS: stop/crash reap make, close inherited output, and terminate descendants

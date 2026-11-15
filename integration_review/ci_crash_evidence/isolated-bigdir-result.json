@@ -1,0 +1,5 @@
+{
+  "command": "python3 test-xv6.py bigdir",
+  "timeout_seconds": 600,
+  "status": 0
+}

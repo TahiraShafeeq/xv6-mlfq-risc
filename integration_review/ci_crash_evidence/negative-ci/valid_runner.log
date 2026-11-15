@@ -1,0 +1,5 @@
+$ 
+HOST COMMAND: echo test
+
+__XV6_STATUS_e2e192c6f25f4296__=0
+$ HOST VERIFIED: command=echo test status=0

@@ -1,0 +1,7 @@
+Namespace(testrex='forphan', q=False)
+Traceback (most recent call last):
+  File "/home/i7__6thgen/xv6-mlfq-github/integration_review/local/crash-investigation/observe.py", line 19, in <module>
+    ns['main']()
+  File "test-xv6.py", line 213, in main
+    funcs = [(obj,name) for name,obj in inspect.getmembers(sys.modules[__name__]) 
+KeyError: 'observed'

@@ -1,0 +1,177 @@
+[
+  {
+    "attempt": "format",
+    "command": [
+      "make",
+      "fmt",
+      "CLANG_FORMAT=.ci-venv/bin/clang-format"
+    ],
+    "environment": {},
+    "status": 0
+  },
+  {
+    "attempt": "format-diff",
+    "command": [
+      "git",
+      "diff",
+      "--exit-code",
+      "--",
+      "kernel",
+      "user",
+      "mkfs"
+    ],
+    "environment": {},
+    "status": 0
+  },
+  {
+    "attempt": "ci-suite",
+    "command": [
+      "bash",
+      "tools/run_all.sh",
+      "--full",
+      "--output",
+      "/home/i7__6thgen/xv6-mlfq-github/integration_review/local/crash-investigation/ci"
+    ],
+    "environment": {},
+    "status": 0
+  },
+  {
+    "attempt": "ci-negative",
+    "command": [
+      "python3",
+      "tools/test_automation.py",
+      "/home/i7__6thgen/xv6-mlfq-github/integration_review/local/crash-investigation/ci",
+      "--output",
+      "/home/i7__6thgen/xv6-mlfq-github/integration_review/local/crash-investigation/negative-ci"
+    ],
+    "environment": {},
+    "status": 0
+  },
+  {
+    "attempt": "ci-full-usertests",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "usertests"
+    ],
+    "environment": {},
+    "status": 1
+  },
+  {
+    "attempt": "fixed-crash-MLFQ-01",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "MLFQ"
+    },
+    "status": 0
+  },
+  {
+    "attempt": "fixed-crash-MLFQ-02",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "MLFQ"
+    },
+    "status": 0
+  },
+  {
+    "attempt": "fixed-crash-MLFQ-03",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "MLFQ"
+    },
+    "status": 1
+  },
+  {
+    "attempt": "fixed-crash-MLFQ-04",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "MLFQ"
+    },
+    "status": 1
+  },
+  {
+    "attempt": "fixed-crash-MLFQ-05",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "MLFQ"
+    },
+    "status": 0
+  },
+  {
+    "attempt": "fixed-crash-RR-01",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "RR"
+    },
+    "status": 1
+  },
+  {
+    "attempt": "fixed-crash-RR-02",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "RR"
+    },
+    "status": 0
+  },
+  {
+    "attempt": "fixed-crash-RR-03",
+    "command": [
+      "python3",
+      "test-xv6.py",
+      "crash"
+    ],
+    "environment": {
+      "SCHED": "RR"
+    },
+    "status": 1
+  },
+  {
+    "attempt": "syntax",
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "test-xv6.py"
+    ],
+    "environment": {},
+    "status": 0
+  },
+  {
+    "attempt": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "environment": {},
+    "status": 0
+  }
+]

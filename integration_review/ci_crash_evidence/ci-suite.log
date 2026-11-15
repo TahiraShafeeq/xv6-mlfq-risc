@@ -1,0 +1,52 @@
+RUN build_RR_1cpu.log: make -j2 SCHED=RR QEMU=/home/i7__6thgen/qemu-local/bin/qemu-system-riscv64 kernel/kernel fs.img
+RUN functional_RR_1cpu.log: proctest long
+RUN demo_RR_1cpu.log: mlfqtest 130
+RUN stress_RR_1cpu.log: schedcheck
+RUN build_MLFQ_1cpu.log: make -j2 SCHED=MLFQ QEMU=/home/i7__6thgen/qemu-local/bin/qemu-system-riscv64 kernel/kernel fs.img
+RUN functional_MLFQ_1cpu.log: proctest long
+RUN demo_MLFQ_1cpu.log: mlfqtest 130
+RUN stress_MLFQ_1cpu.log: schedcheck
+RUN stress_MLFQ_2cpu.log: schedcheck
+RUN stress_MLFQ_3cpu.log: schedcheck
+RUN benchmark_RR_trial1.log: bench
+RUN benchmark_MLFQ_trial1.log: bench
+RUN benchmark_MLFQ_trial2.log: bench
+RUN benchmark_RR_trial2.log: bench
+RUN benchmark_RR_trial3.log: bench
+RUN benchmark_MLFQ_trial3.log: bench
+RUN two_hogs_RR_1cpu.log: bench 10000000 20 2
+RUN two_hogs_MLFQ_1cpu.log: bench 10000000 20 2
+RUN stability_MLFQ_1cpu.log: usertests -q
+RUN stability_MLFQ_3cpu.log: usertests -q
+# Verified post-fix results
+
+VERDICT: ALL REQUESTED CHECKS PASSED
+
+Eligibility was fixed before execution: checked zero child statuses, correct inputs/answers, complete metrics and no execution failures. No dispatch-count cutoff, speed threshold or outcome-based retry.
+
+| Trial | Policy | CPU elapsed ticks | I/O elapsed ticks | CPU charged ticks | I/O charged ticks | CPU ms | I/O ms | CPU dispatches | I/O dispatches | CPU final Q | I/O final Q | Release wall | Total wall |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | RR | 770 | 642 | 769 | 0 | 82510 | 668 | 775 | 307 | 0 | 0 | 771 | 771 |
+| 2 | RR | 581 | 584 | 581 | 0 | 65347 | 466 | 587 | 307 | 0 | 0 | 585 | 585 |
+| 3 | RR | 654 | 656 | 654 | 0 | 73638 | 549 | 660 | 307 | 0 | 0 | 656 | 658 |
+| 1 | MLFQ | 557 | 104 | 555 | 2 | 61380 | 469 | 855 | 307 | 2 | 0 | 558 | 559 |
+| 2 | MLFQ | 572 | 63 | 565 | 6 | 64180 | 440 | 860 | 312 | 2 | 0 | 573 | 573 |
+| 3 | MLFQ | 593 | 57 | 589 | 3 | 64380 | 500 | 886 | 310 | 2 | 0 | 595 | 595 |
+
+| Metric | RR mean (range; sample SD) | MLFQ mean (range; sample SD) |
+|---|---|---|
+| cpu | 668.333 (581–770; 95.312) | 574.000 (557–593; 18.083) |
+| io | 627.333 (584–656; 38.175) | 74.667 (57–104; 25.580) |
+| wall | 671.333 (585–771; 93.714) | 575.667 (559–595; 18.148) |
+| release_wall | 670.667 (585–771; 93.863) | 575.333 (558–595; 18.610) |
+
+Ratio of I/O means: 8.402x; CPU elapsed change: -14.115%. Calculated before rounding.
+
+All final queues are reported as actually measured. Boosting can legitimately leave a CPU hog in Q0 or Q1 at exit. CPU ms means elapsed scheduled rdtime, including the active dispatch; it is not exact retired CPU cycles.
+
+Per-app elapsed starts at the shared post-exec release timestamp and ends after computation/file cleanup, before reporting. Release wall ends after child output/draining and reap; total wall also includes setup. A nominal tick is 100ms. Runnable wait and disk sleep were not separately measured.
+
+Stability: MLFQ usertests -q passed on 1 and 3 CPUs.
+Slow regression tests: NOT RUN by this suite. Finite stress is not a mathematical proof of race freedom.
+RR is the instrumented project baseline, not a verified untouched upstream checkout.
+EVIDENCE: /home/i7__6thgen/xv6-mlfq-github/integration_review/local/crash-investigation/ci

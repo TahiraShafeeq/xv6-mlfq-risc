@@ -1,0 +1,29 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: mlfqtest 130
+runstatus fea5cc9aba006e54 mlfqtest 130
+Scheduler: MLFQ   (3 queues, priority boost every 100 ticks)
+hog = pid 5, interactive = pid 6
+
+ time |  HOG:  queue cpu_ticks  sched |  INTERACTIVE:  queue cpu_ticks  sched
+------+-------------------------------+----------------------------------------
+    0 |        Q0        1       1 |                Q0        0       1
+   10 |        Q2       11      11 |                Q0        0      11
+   20 |        Q2       21      21 |                Q0        0      21
+   30 |        Q2       31      31 |                Q0        0      31
+   40 |        Q2       41      41 |                Q0        0      41
+   50 |        Q2       51      51 |                Q0        0      51
+   60 |        Q2       61      61 |                Q0        0      61
+   70 |        Q2       71      71 |                Q0        0      70
+   80 |        Q2       81      81 |                Q0        0      80
+   90 |        Q2       91      91 |                Q0        0      90
+  100 |        Q2      101     101 |                Q0        0     100
+  110 |        Q2      111     111 |                Q0        0     110
+  120 |        Q2      121     121 |                Q0        0     120
+  130 |        Q2      130     131 |                Q0        0     130
+done
+__XV6_STATUS_fea5cc9aba006e54__=0
+$ HOST VERIFIED: command=mlfqtest 130 status=0

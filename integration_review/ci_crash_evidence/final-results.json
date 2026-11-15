@@ -1,0 +1,34 @@
+[
+  {
+    "attempt": "final-crash-MLFQ-01",
+    "status": 0
+  },
+  {
+    "attempt": "final-crash-MLFQ-02",
+    "status": 1
+  },
+  {
+    "attempt": "final-crash-MLFQ-03",
+    "status": 0
+  },
+  {
+    "attempt": "final-crash-RR-01",
+    "status": 0
+  },
+  {
+    "attempt": "final-crash-RR-02",
+    "status": 0
+  },
+  {
+    "attempt": "final-crash-RR-03",
+    "status": 0
+  },
+  {
+    "attempt": "final-delayed-forphan",
+    "status": 0
+  },
+  {
+    "attempt": "final-delayed-dorphan",
+    "status": 0
+  }
+]

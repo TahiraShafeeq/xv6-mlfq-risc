@@ -1,0 +1,7 @@
+$ 
+HOST COMMAND: echo test
+
+__XV6_STATUS_1abfc55293c29290__=0
+__XV6_STATUS_1abfc55293c29290__=0
+$ 
+HOST FAILURE: missing or duplicate guest execution status
