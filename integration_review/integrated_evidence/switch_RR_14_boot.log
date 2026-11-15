@@ -1,0 +1,37 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: proctest long
+runstatus 4e4601fb4bc894cf proctest long
+proctest: kernel scheduler = Round-Robin
+Test 1: getprocinfo basics
+  [PASS] getprocinfo(own pid) succeeds
+  [PASS] returned pid matches getpid()
+  [PASS] returned name is "proctest"
+  [PASS] policy field matches build
+  [PASS] unknown pid returns -1
+  [PASS] pid 0 returns -1
+  [PASS] negative pid returns -1
+  [PASS] bad user pointer returns -1 (no kernel panic)
+Test 2: counters are accurate and monotonic
+  [PASS] cpu_ticks grows while computing
+  [PASS] cpu_ticks grew by about the 3 ticks burned
+  [PASS] cpu_time (elapsed scheduled time) grows
+  [PASS] sched_count never decreases
+  [PASS] sched_count grows after sleeping and being rescheduled
+  [PASS] sum of ticks_at_level[] equals cpu_ticks
+Test 3: new process starts in the highest queue
+  [PASS] forked child starts in queue 0
+Test 4: CPU-bound process is demoted (uses whole slices)
+  [PASS] round-robin never changes priority
+Test 5: process that blocks before its slice ends keeps its priority
+  [PASS] I/O-style process stayed in queue 0 for its whole life
+Test 6: inspecting another process
+  [PASS] parent can read the child's info by pid
+  [PASS] child has accumulated CPU ticks
+  [PASS] info for a reaped process is gone (-1)
+proctest: ALL TESTS PASSED
+__XV6_STATUS_4e4601fb4bc894cf__=0
+$ HOST VERIFIED: command=proctest long status=0

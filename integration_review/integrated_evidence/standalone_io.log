@@ -1,0 +1,10 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: iobound 20
+runstatus b41387e004bd9512 iobound 20
+[iobound ] pid=4 iterations=20 elapsed=20 ticks | cpu_ticks=0 cpu_ms=222 sched=302 final_queue=0 (ticks per queue: Q0=0 Q1=0 Q2=0)
+__XV6_STATUS_b41387e004bd9512__=0
+$ HOST VERIFIED: command=iobound 20 status=0

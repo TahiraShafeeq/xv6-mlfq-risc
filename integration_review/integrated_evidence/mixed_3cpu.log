@@ -1,0 +1,18 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ 
+HOST COMMAND: bench 1000000 10 2
+runstatus 13dde89b0f42e8dd bench 1000000 10 2
+bench: scheduler = MLFQ, 2 cpubound(1000000) + 1 iobound(10) barrier release
+[cpubound] pid=5 primes=78498 elapsed=24 ticks | cpu_ticks=24 cpu_ms=2287 sched=131 final_queue=2 (ticks per queue: Q0=2 Q1=4 Q2=18)
+[cpubound] pid=6 primes=78498 elapsed=24 ticks | cpu_ticks=22 cpu_ms=2283 sched=127 final_queue=2 (ticks per queue: Q0=2 Q1=4 Q2=16)
+[iobound ] pid=7 iterations=10 elapsed=33 ticks | cpu_ticks=1 cpu_ms=187 sched=168 final_queue=0 (ticks per queue: Q0=1 Q1=0 Q2=0)
+bench: release wall time = 33 ticks
+bench: total wall time = 34 ticks
+bench: COMPLETE children=3 statuses=0
+__XV6_STATUS_13dde89b0f42e8dd__=0
+$ HOST VERIFIED: command=bench 1000000 10 2 status=0

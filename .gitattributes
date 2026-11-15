@@ -1,0 +1,5 @@
+# Preserve immutable console prompts and historical CRLF evidence.
+# Source-code whitespace checks remain unchanged.
+integration_review/historical_audit/*.md whitespace=cr-at-eol,-blank-at-eof
+integration_review/historical_postfix/trials/*.log whitespace=-blank-at-eol
+integration_review/integrated_evidence/*.log whitespace=-blank-at-eol

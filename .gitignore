@@ -10,3 +10,14 @@ _*
 /user/usys.S
 .gdbinit
 TAGS
+
+# Independent integration builds and private host metadata
+/integration_review/local/
+/results/runs/
+/.test-run.lock
+/.sched-config
+__pycache__/
+/verification_after_fixes/
+/submission/*.zip
+/submission/*.zip.sha256
+/.ci-venv/

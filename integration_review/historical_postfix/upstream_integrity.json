@@ -1,0 +1,6 @@
+{
+  "original_source_files": 82,
+  "changed": [],
+  "targeted_copyin_passed": true,
+  "build_debug_flag_override": "DETFLAGS=-ffile-prefix-map=.=. (path workaround in untouched upstream Makefile)"
+}

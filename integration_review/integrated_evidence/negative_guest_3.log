@@ -1,0 +1,10 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: mlfqtest 0
+runstatus a9cedb200ca416d0 mlfqtest 0
+__XV6_STATUS_a9cedb200ca416d0__=1
+$ 
+HOST FAILURE: guest command failed, status=1: mlfqtest 0

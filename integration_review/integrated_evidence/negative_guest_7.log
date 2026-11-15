@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: missing_program
+runstatus 19ad4b194e051772 missing_program
+runstatus: exec missing_program failed
+__XV6_STATUS_19ad4b194e051772__=127
+$ 
+HOST FAILURE: guest command failed, status=127: missing_program

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/mit-pdos/xv6-riscv",
+  "revision": "fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+  "commit_url": "https://github.com/mit-pdos/xv6-riscv/commit/fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+  "archive_url": "https://codeload.github.com/mit-pdos/xv6-riscv/tar.gz/fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+  "archive_sha256": "cb8d8c32b978adc5d6b46e00d95aa739ef87f4fd66e459e35dcf5a4034d8d2cd",
+  "source_modified": false
+}

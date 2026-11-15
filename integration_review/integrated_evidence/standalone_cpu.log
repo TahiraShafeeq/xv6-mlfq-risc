@@ -1,0 +1,10 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: cpubound 1000000
+runstatus 2b775dd77ef120e0 cpubound 1000000
+[cpubound] pid=4 primes=78498 elapsed=16 ticks | cpu_ticks=17 cpu_ms=1682 sched=22 final_queue=2 (ticks per queue: Q0=2 Q1=4 Q2=11)
+__XV6_STATUS_2b775dd77ef120e0__=0
+$ HOST VERIFIED: command=cpubound 1000000 status=0

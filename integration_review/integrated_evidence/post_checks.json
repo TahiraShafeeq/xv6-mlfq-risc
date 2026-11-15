@@ -1,0 +1,261 @@
+[
+  {
+    "name": "negative_automation",
+    "exit": 0,
+    "passed": true,
+    "log": "negative_automation.log",
+    "sha256": "c7bf9851a2a1e1b578c7ad7c3cbfea849898521760dd6a030f7a86f8dd309daa"
+  },
+  {
+    "name": "inline_panic_runner",
+    "exit": 1,
+    "passed": true,
+    "log": "inline_panic_runner.log",
+    "sha256": "95a1c65f2924d5db11b881cbb3d5a59d87af1ef1eeb1fa651810fcee2307944c"
+  },
+  {
+    "name": "standalone_cpu",
+    "exit": 0,
+    "passed": true,
+    "log": "standalone_cpu.log",
+    "sha256": "6ef7c1423d7e5a980fd419f01500f6239f8134b3b672d4f6e716d6e251210266"
+  },
+  {
+    "name": "standalone_io",
+    "exit": 0,
+    "passed": true,
+    "log": "standalone_io.log",
+    "sha256": "78ef0f8d78a22e8257c44f5fda474c1e8531d5f1b90681902bc96d103ec20dd0"
+  },
+  {
+    "name": "negative_guest_0",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_0.log",
+    "sha256": "34da70cb5da04f75a06afe0a8e2d371729ced1ad1876a4ce624c9bfad96a88b5"
+  },
+  {
+    "name": "negative_guest_1",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_1.log",
+    "sha256": "0f07ec4fe059afaa7961d5331a90b8802e88ca074fbc21def04fcf8137f82aad"
+  },
+  {
+    "name": "negative_guest_2",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_2.log",
+    "sha256": "ad5bed970d74feb7fd1af9a8fa6356ff6c6c53e21a79c818ce05276064ce7ace"
+  },
+  {
+    "name": "negative_guest_3",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_3.log",
+    "sha256": "fe2da74abba16c2ce377c6f2f905edb84e36cb7965726f1755eb0c262599b1d7"
+  },
+  {
+    "name": "negative_guest_4",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_4.log",
+    "sha256": "bad3c101a2f4281f89d6b08cee69c7f7e71f55afa2f08ad24fed84ec4debdc70"
+  },
+  {
+    "name": "negative_guest_5",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_5.log",
+    "sha256": "867ca9b46e4c1a6d6b55868474a9a88d6109b5bdfc793bb8ac4cf073ecd53972"
+  },
+  {
+    "name": "negative_guest_6",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_6.log",
+    "sha256": "6bbf8849d3a53ea5c60aae2dbcb33586b960ee1015ebb3db95099bb71559bda0"
+  },
+  {
+    "name": "negative_guest_7",
+    "exit": 1,
+    "passed": true,
+    "log": "negative_guest_7.log",
+    "sha256": "9bfa700ec97e13473aebc090e63758b70d553c920d73965704f8a1d0dda20c0e"
+  },
+  {
+    "name": "four_hogs",
+    "exit": 0,
+    "passed": true,
+    "log": "four_hogs.log",
+    "sha256": "cff78605e09cc1f48a76ad3527bf7e7339d449027d70722862a3c193801d3574"
+  },
+  {
+    "name": "mixed_3cpu",
+    "exit": 0,
+    "passed": true,
+    "log": "mixed_3cpu.log",
+    "sha256": "798e24272887877f2089c545be999c8b9dff514ce09c6d9c12f0be9ac9c3fb9f"
+  },
+  {
+    "name": "switch_RR_14",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_RR_14.log",
+    "sha256": "3416e3a2a0164778117523eb1f64ac4e57902493d768517cc1eeefe5a84f23dc"
+  },
+  {
+    "name": "switch_RR_14_boot",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_RR_14_boot.log",
+    "sha256": "e2792248f9a5e9ac4da177aaf460a61943a49b07c680c34a820a913e449c6261"
+  },
+  {
+    "name": "switch_MLFQ_16",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_MLFQ_16.log",
+    "sha256": "0b11a292a9867901e713fb754d9aa0e8bb8e218b6449b83c7f77a1c00af174aa"
+  },
+  {
+    "name": "switch_MLFQ_16_boot",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_MLFQ_16_boot.log",
+    "sha256": "c4330f7db0cf9490aff5b35c0678ee95bbdd081481ec29b60160f7f528c512e8"
+  },
+  {
+    "name": "switch_RR_18",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_RR_18.log",
+    "sha256": "5be9cc682a1850cfa34ac81155f97da9d798f6cdb3ca34cfd36822788f4de353"
+  },
+  {
+    "name": "switch_RR_18_boot",
+    "exit": 0,
+    "passed": true,
+    "log": "switch_RR_18_boot.log",
+    "sha256": "66c5d3baee54b8fa2e60c0ed1af408fbae38e11461cbf6766cfe52c2cb57573a"
+  },
+  {
+    "name": "unchanged_incremental",
+    "exit": 0,
+    "passed": true,
+    "log": "unchanged_incremental.log",
+    "sha256": "9bb03b8fe58a291bea1c68fc849a6eb9010c84d69d74c28b8bd88e695ecd5839"
+  },
+  {
+    "name": "invalid_policy",
+    "exit": 2,
+    "passed": true,
+    "log": "invalid_policy.log",
+    "sha256": "5c81c37ff3c7c64a09b5c8baf0693b06ed24b48ea1cd1a245a0ecb360b728a69"
+  },
+  {
+    "name": "compiler_failure",
+    "exit": 2,
+    "passed": true,
+    "log": "compiler_failure.log",
+    "sha256": "ea0b64389e23ecf55ec81dc9fe8851ea26ba5907c5cd1531e00dac001754459a"
+  },
+  {
+    "name": "format_dry_run",
+    "exit": 0,
+    "passed": true,
+    "log": "format_dry_run.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "format_second",
+    "exit": 0,
+    "passed": true,
+    "log": "format_second.log",
+    "sha256": "937f7cd82ad3d6540d4b7904b2b431a67fb8a5e7ab22fd185485c60e3737a010"
+  },
+  {
+    "name": "python_syntax",
+    "exit": 0,
+    "passed": true,
+    "log": "python_syntax.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "diff_check",
+    "exit": 0,
+    "passed": true,
+    "log": "diff_check.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "package",
+    "exit": 0,
+    "passed": true,
+    "log": "package.log",
+    "sha256": "1b507ef88a65e5270d0726bc434e730ff24ebc0a5e22a943bdb40267578157af"
+  },
+  {
+    "name": "package_refuse_overwrite",
+    "exit": 2,
+    "passed": true,
+    "log": "package_refuse_overwrite.log",
+    "sha256": "cf1927e836e8624c598566477f4b486644e7fd268ef30a51c86565b22db8d035"
+  },
+  {
+    "name": "package_clean_RR",
+    "exit": 0,
+    "passed": true,
+    "log": "package_clean_RR.log",
+    "sha256": "35c523e03223e3bdb422452e19056ef85c8f99c67dc1d96b1210504d47db631a"
+  },
+  {
+    "name": "package_build_RR",
+    "exit": 0,
+    "passed": true,
+    "log": "package_build_RR.log",
+    "sha256": "3276d640ec3c99e5160825d638a2eae7a67f81e9ae1d292bc99f8ccdae1781b7"
+  },
+  {
+    "name": "package_smoke_RR",
+    "exit": 0,
+    "passed": true,
+    "log": "package_smoke_RR.log",
+    "sha256": "aed60cae503090e506dabdb3b04ac56fe0b3135a14a1f70626a6b83dc92ed50a"
+  },
+  {
+    "name": "package_bench_RR",
+    "exit": 0,
+    "passed": true,
+    "log": "package_bench_RR.log",
+    "sha256": "e2c3cb3b648b10b3d20f35f137d21028aa74ff8e79cd9d67017b0f212605dc57"
+  },
+  {
+    "name": "package_clean_MLFQ",
+    "exit": 0,
+    "passed": true,
+    "log": "package_clean_MLFQ.log",
+    "sha256": "35c523e03223e3bdb422452e19056ef85c8f99c67dc1d96b1210504d47db631a"
+  },
+  {
+    "name": "package_build_MLFQ",
+    "exit": 0,
+    "passed": true,
+    "log": "package_build_MLFQ.log",
+    "sha256": "5ac307197482312a3fd955ba1ec6bd9060b33fa90007359568f8681d5100c8d8"
+  },
+  {
+    "name": "package_smoke_MLFQ",
+    "exit": 0,
+    "passed": true,
+    "log": "package_smoke_MLFQ.log",
+    "sha256": "9bbe2ebe6c5feed1d5737e7309fc9c12524ff92c7591eb6460bd60746f73559e"
+  },
+  {
+    "name": "package_bench_MLFQ",
+    "exit": 0,
+    "passed": true,
+    "log": "package_bench_MLFQ.log",
+    "sha256": "fac2a503de47f147f7bb5c4de0705ca107b2ebbb2745f3179a6868dd2131a38a"
+  }
+]

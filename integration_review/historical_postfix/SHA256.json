@@ -1,0 +1,15 @@
+{
+  "FIXES_IMPLEMENTED.md": "8c2033e9fd34b3f1af93da300eebc0478e47734a400a03e1d2eb6ff306368287",
+  "upstream_integrity.json": "db59051d39a2946a7ced819e90d5b263f0fd501d354b91427866dc30f238962e",
+  "FINAL_CEA_REQUIREMENTS.md": "08abba9100d7f547df24194e9e0cbc1e4e537fedaa2ad082d142692b96a30123",
+  "FINAL_CODE_REVIEW.md": "121c0470232f54447ed0524cb0e4c43e9a22df8483784f541a2f9dc685f510cc",
+  "FINAL_RUBRIC_ASSESSMENT.md": "733323f2ad286af31cc980b3b60a103d86ea93fdac4275ff92886ada33a5f1b3",
+  "BENCHMARK_COMPARISON.md": "3a3d6e4ed7b47bc477e37a3ae81959b328c8733da64d76d6bb0262667e43045f",
+  "upstream_provenance.json": "b8738102c5f9a790753cb0e365d4474c789c7be3ae85e42b21c947c65ae86c7e",
+  "trials/benchmark_RR_trial2.log": "df9488de569b22520a2fe824d0f17ada9507b31e1bd710b266867c64f5b7b906",
+  "trials/benchmark_MLFQ_trial3.log": "cc9a2f8fe42a85a23258e8500f5ac133858f7cf27da351837454d23785be3554",
+  "trials/benchmark_MLFQ_trial2.log": "fc4547210779a592000e67bf84157a558a4dc3b944fa16120bfdf2b8cd29f124",
+  "trials/benchmark_RR_trial1.log": "3b5853373357139f395bbe604daf6d8750942bafca53fe68d5970a83ab53d5e6",
+  "trials/benchmark_RR_trial3.log": "862a1cbaf90de4040966e6dabbaea92acbc735457c676cba16e2d78c341380c0",
+  "trials/benchmark_MLFQ_trial1.log": "5d9f61eee6603f7276b018e047eb64bd88fdac2c3135997624decdfcb7053f52"
+}
