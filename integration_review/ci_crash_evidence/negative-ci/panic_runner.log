@@ -1,0 +1,6 @@
+$ 
+HOST COMMAND: echo test
+
+panic: injected
+
+HOST FAILURE: kernel panic

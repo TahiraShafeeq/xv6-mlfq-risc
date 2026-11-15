@@ -1,0 +1,67 @@
+
+xv6 kernel is booting
+
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ 
+HOST COMMAND: schedcheck
+runstatus 7760cc34836b8d97 schedcheck
+schedcheck: policy=MLFQ
+CHECK PASS: invalid PIDs rejected
+CHECK PASS: invalid destinations rejected
+CHECK PASS: active snapshot grows monotonically
+CHECK PASS: histogram equals CPU ticks
+CHECK PASS: active snapshot grows monotonically
+CHECK PASS: histogram equals CPU ticks
+CHECK PASS: active snapshot grows monotonically
+CHECK PASS: histogram equals CPU ticks
+CHECK PASS: active snapshot grows monotonically
+CHECK PASS: histogram equals CPU ticks
+CHECK PASS: active snapshot grows monotonically
+CHECK PASS: histogram equals CPU ticks
+CHECK PASS: sleeping snapshots exclude sleep time
+CHECK PASS: zombie snapshot valid
+CHECK PASS: wait/reaped lookup
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: reused slot starts Q0
+CHECK PASS: demotion allotments 2 then 4; Q2 saturates (RR stays Q0)
+CHECK PASS: multiple interactive jobs retain priority
+CHECK PASS: multiple interactive jobs retain priority
+CHECK PASS: multiple interactive jobs retain priority
+FAIR pid=34 cpu=221 sched=222 q=2 boosts=2
+CHECK PASS: CPU job progresses across repeated boosts
+FAIR pid=35 cpu=219 sched=220 q=2 boosts=2
+CHECK PASS: CPU job progresses across repeated boosts
+FAIR pid=36 cpu=218 sched=219 q=2 boosts=2
+CHECK PASS: CPU job progresses across repeated boosts
+CHECK PASS: CPU child reaped
+CHECK PASS: CPU child reaped
+CHECK PASS: CPU child reaped
+CHECK PASS: bounded equal-job CPU fairness
+CHECK PASS: concurrent exec/name snapshots remain whole
+schedcheck: COMPLETE failures=0
+__XV6_STATUS_7760cc34836b8d97__=0
+$ HOST VERIFIED: command=schedcheck status=0

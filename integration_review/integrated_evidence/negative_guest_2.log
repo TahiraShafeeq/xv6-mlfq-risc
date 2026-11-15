@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: iobound 0
+runstatus 8e64b86132064535 iobound 0
+iobound: invalid workload argument
+__XV6_STATUS_8e64b86132064535__=1
+$ 
+HOST FAILURE: guest command failed, status=1: iobound 0

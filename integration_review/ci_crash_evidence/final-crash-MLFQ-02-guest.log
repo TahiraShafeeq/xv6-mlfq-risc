@@ -1,0 +1,59 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 3 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+recovering tail 0 dst 1360
+recovering tail 1 dst 46
+recovering tail 2 dst 1359
+recovering tail 3 dst 1362
+recovering tail 4 dst 1361
+recovering tail 5 dst 1356
+recovering tail 6 dst 1363
+recovering tail 7 dst 35
+recovering tail 8 dst 1364
+recovering tail 9 dst 1365
+recovering tail 10 dst 1366
+recovering tail 11 dst 47
+recovering tail 12 dst 33
+init: starting sh
+$ ls
+.              1 1 1024
+..             1 1 1024
+README         2 2 2441
+cat            2 3 36384
+echo           2 4 35256
+forktest       2 5 17256
+grep           2 6 39760
+init           2 7 35736
+kill           2 8 35200
+ln             2 9 35016
+ls             2 10 38344
+mkdir          2 11 35272
+rm             2 12 35256
+sh             2 13 57968
+stressfs       2 14 36128
+usertests      2 15 200648
+grind          2 16 51104
+wc             2 17 37336
+zombie         2 18 34632
+logstress      2 19 37112
+forphan        2 20 36008
+dorphan        2 21 35456
+sync           2 22 34704
+runstatus      2 23 35552
+schedcheck     2 24 52944
+execflip       2 25 52944
+proctest       2 26 50184
+cpubound       2 27 39480
+iobound        2 28 40568
+bench          2 29 44936
+mlfqtest       2 30 41176
+console        3 31 0
+f0             2 32 8000
+f1             2 33 10000
+f2             2 34 16000
+f3             2 35 8000
+f4             2 36 0
+$ 

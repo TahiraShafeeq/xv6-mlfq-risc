@@ -1,0 +1,8 @@
+{
+  "sha256": "3991cb50e6f67247856480ecfef926e7ef08a222c1004a54a2c62881ac84fbe3",
+  "bytes": 638961,
+  "files": 163,
+  "crc": true,
+  "input_hashes": true,
+  "both_policy_rebuild_and_smoke": true
+}

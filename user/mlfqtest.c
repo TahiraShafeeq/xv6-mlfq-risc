@@ -15,6 +15,7 @@
 #include "kernel/stat.h"
 #include "kernel/procinfo.h"
 #include "user/user.h"
+#include "user/workload.h"
 
 #define SAMPLE 10
 
@@ -33,48 +34,65 @@ num(int v, int width)
 static void
 hog(int duration)
 {
-  volatile int x = 0;
+  volatile uint x = 0;
   uint start = uptime();
   while (uptime() - start < duration)
     for (int i = 0; i < 200000; i++)
       x += i;
+  (void)x;
   exit(0);
 }
 
 static void
 interactive(int duration)
 {
-  volatile int x = 0;
+  volatile uint x = 0;
   uint start = uptime();
   while (uptime() - start < duration) {
-    for (int i = 0; i < 20000; i++)    // short burst of work ...
+    for (int i = 0; i < 20000; i++) // short burst of work ...
       x += i;
-    pause(1);                          // ... then block (like waiting for input/disk)
+    if (pause(1) < 0)
+      exit(1); // ... then block (like waiting for input/disk)
   }
+  (void)x;
   exit(0);
 }
 
 int
 main(int argc, char *argv[])
 {
-  int duration = argc > 1 ? atoi(argv[1]) : 130;
+  int duration = 130;
+  if (argc > 2 || (argc == 2 && bounded_arg(argv[1], 10, 3000, &duration) < 0))
+    exit(1);
   struct procinfo a, b;
 
   int pid_hog = fork();
+  if (pid_hog < 0)
+    exit(1);
   if (pid_hog == 0)
     hog(duration);
   int pid_int = fork();
+  if (pid_int < 0) {
+    kill(pid_hog);
+    wait(0);
+    exit(1);
+  }
   if (pid_int == 0)
     interactive(duration);
 
-  getprocinfo(getpid(), &a);
+  if (getprocinfo(getpid(), &a) < 0)
+    exit(1);
   if (a.policy == POLICY_MLFQ)
-    printf("Scheduler: MLFQ   (%d queues, priority boost every %d ticks)\n", NQUEUE, BOOST_TICKS);
+    printf("Scheduler: MLFQ   (%d queues, priority boost every %d ticks)\n",
+           NQUEUE, BOOST_TICKS);
   else
-    printf("Scheduler: Round-Robin   (no priority queues, 'Q0' is always shown)\n");
+    printf(
+      "Scheduler: Round-Robin   (no priority queues, 'Q0' is always shown)\n");
   printf("hog = pid %d, interactive = pid %d\n\n", pid_hog, pid_int);
-  printf(" time |  HOG:  queue cpu_ticks  sched |  INTERACTIVE:  queue cpu_ticks  sched\n");
-  printf("------+-------------------------------+----------------------------------------\n");
+  printf(
+    " time |  HOG:  queue cpu_ticks  sched |  INTERACTIVE:  queue cpu_ticks  sched\n");
+  printf(
+    "------+-------------------------------+----------------------------------------\n");
 
   uint start = uptime();
   while (uptime() - start <= duration) {
@@ -92,8 +110,13 @@ main(int argc, char *argv[])
     }
     pause(SAMPLE);
   }
-  wait(0);
-  wait(0);
+  int status, failed = 0;
+  for (int i = 0; i < 2; i++) {
+    if (wait(&status) < 0 || status != 0)
+      failed = 1;
+  }
+  if (failed)
+    exit(1);
   printf("done\n");
   exit(0);
 }

@@ -1,0 +1,5 @@
+Collecting clang-format==22.1.5
+  Downloading clang_format-22.1.5-py2.py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 550.8 kB/s eta 0:00:00
+Installing collected packages: clang-format
+Successfully installed clang-format-22.1.5

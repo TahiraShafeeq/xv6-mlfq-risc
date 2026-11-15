@@ -1,0 +1,31 @@
+RUN format
+DONE format 0
+RUN format-diff
+DONE format-diff 0
+RUN ci-suite
+DONE ci-suite 0
+RUN ci-negative
+DONE ci-negative 0
+RUN ci-full-usertests
+DONE ci-full-usertests 1
+RUN fixed-crash-MLFQ-01
+DONE fixed-crash-MLFQ-01 0
+RUN fixed-crash-MLFQ-02
+DONE fixed-crash-MLFQ-02 0
+RUN fixed-crash-MLFQ-03
+DONE fixed-crash-MLFQ-03 1
+RUN fixed-crash-MLFQ-04
+DONE fixed-crash-MLFQ-04 1
+RUN fixed-crash-MLFQ-05
+DONE fixed-crash-MLFQ-05 0
+RUN fixed-crash-RR-01
+DONE fixed-crash-RR-01 1
+RUN fixed-crash-RR-02
+DONE fixed-crash-RR-02 0
+RUN fixed-crash-RR-03
+DONE fixed-crash-RR-03 1
+RUN syntax
+DONE syntax 0
+RUN diff-check
+DONE diff-check 0
+COMPLETE

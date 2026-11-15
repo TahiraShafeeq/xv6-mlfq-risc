@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: cpubound -1
+runstatus b2e55c040ae1fc6a cpubound -1
+cpubound: invalid workload argument
+__XV6_STATUS_b2e55c040ae1fc6a__=1
+$ 
+HOST FAILURE: guest command failed, status=1: cpubound -1

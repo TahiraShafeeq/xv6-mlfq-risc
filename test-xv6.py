@@ -27,12 +27,16 @@ class QEMU(object):
         q = ["make", "qemu"]
         self.proc = subprocess.Popen(q, stdin=subprocess.PIPE,
                                       stdout=subprocess.PIPE,
-                                      stderr=subprocess.STDOUT)
+                                      stderr=subprocess.STDOUT,
+                                      start_new_session=True)
         os.set_blocking(self.proc.stdout.fileno(), False)
         self.output = ""
         self.outbytes = bytearray()
         self.reported = 0
-        time.sleep(1)
+        # make/qemu startup and guest boot time vary with host load.  Sending
+        # input before the shell is ready can lose UART input or put its prompt
+        # in front of a test's output, breaking the line-anchored assertions.
+        self.monitor(r'^\$ ', timeout=30)
 
     def reset_fs(self):
         try:
@@ -62,16 +66,23 @@ class QEMU(object):
         self.proc.stdin.flush()
         
     def crash(self):
-        ps = run(['ps', '-opid', '--no-headers', '--ppid', str(self.proc.pid)], stdout=subprocess.PIPE, encoding='utf8')
-        kids = [int(line) for line in ps.stdout.splitlines()]
-        if len(kids) == 0:
-            print("no qemu")
-            sys.exit(1)
-        print("kill", kids[0])
-        os.kill(kids[0], signal.SIGKILL)
+        # Kill make and all of its descendants, including a possible shell
+        # between make and QEMU.  stop() drains output and waits for shutdown.
+        print("kill process group", self.proc.pid)
+        os.killpg(self.proc.pid, signal.SIGKILL)
 
     def stop(self):
-        self.proc.terminate()
+        try:
+            os.killpg(self.proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            remaining, _ = self.proc.communicate(timeout=3)
+        except subprocess.TimeoutExpired:
+            os.killpg(self.proc.pid, signal.SIGKILL)
+            remaining, _ = self.proc.communicate()
+        self.outbytes.extend(remaining)
+        self.output = self.outbytes.decode("utf-8", "replace")
 
     def read(self):
         while True:

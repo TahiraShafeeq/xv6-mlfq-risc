@@ -74,8 +74,8 @@ sys_pause(void)
   if (n < 0)
     n = 0;
   acquire(&tickslock);
-  ticks0 = ticks;
-  while (ticks - ticks0 < n) {
+  ticks0 = ticks_read();
+  while (ticks_read() - ticks0 < n) {
     if (killed(myproc())) {
       release(&tickslock);
       return -1;
@@ -106,7 +106,7 @@ sys_uptime(void)
   uint xticks;
 
   acquire(&tickslock);
-  xticks = ticks;
+  xticks = ticks_read();
   release(&tickslock);
   return xticks;
 }

@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: bench --fail-exec
+runstatus 564726d787f91899 bench --fail-exec
+bench: invalid arguments (1..4 CPU hogs)
+__XV6_STATUS_564726d787f91899__=1
+$ 
+HOST FAILURE: guest command failed, status=1: bench --fail-exec

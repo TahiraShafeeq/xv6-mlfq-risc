@@ -1,0 +1,116 @@
+[
+  {
+    "case": "valid_control",
+    "exit": 0,
+    "expected_rejection": false,
+    "passed": true
+  },
+  {
+    "case": "wrong_prime",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "missing_boost",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "panic",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "timeout",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "missing_trial",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "wrong_policy",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "corrupted_metrics",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "missing_usertests_success",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "incorrect_final_queue",
+    "exit": 1,
+    "expected_rejection": true,
+    "passed": true
+  },
+  {
+    "case": "runner_valid",
+    "exit": 0,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_boot_eof",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_boot_timeout",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_eof",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_panic",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_timeout",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_child_failure",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_missing_status",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  },
+  {
+    "case": "runner_duplicate_status",
+    "exit": 1,
+    "qemu_left_running": false,
+    "passed": true
+  }
+]

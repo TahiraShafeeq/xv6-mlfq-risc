@@ -9,6 +9,14 @@
 struct spinlock tickslock;
 uint ticks;
 
+// All writers use atomic operations under tickslock. Readers that cannot take
+// tickslock (e.g. under p->lock) use this relaxed approximate clock snapshot.
+uint
+ticks_read(void)
+{
+  return __atomic_load_n(&ticks, __ATOMIC_RELAXED);
+}
+
 extern char trampoline[], uservec[];
 
 // in kernelvec.S, calls kerneltrap().
@@ -172,7 +180,7 @@ clockintr()
 {
   if (cpuid() == 0) {
     acquire(&tickslock);
-    ticks++;
+    __atomic_fetch_add(&ticks, 1, __ATOMIC_RELAXED);
     wakeup(&ticks);
     release(&tickslock);
   }

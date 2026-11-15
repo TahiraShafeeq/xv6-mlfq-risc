@@ -1,0 +1,52 @@
+{
+  "source_files_checked": 2290,
+  "source_changed": [],
+  "preserved_destination_files": 18,
+  "destination_preservation_failures": [],
+  "intentional_input_differences": {
+    ".github/workflows/test.yml": {
+      "source": "e175cd920a7f919840283ed9dc8c0125ddcfbf5cd92c15007cc12eef74b8c5c6",
+      "destination": "acc9c52edc38ddd0c98edafc414204cc843d42ad3388b4ef2f4cbbd67e61293f"
+    },
+    "GUIDE_FROM_ZERO_TO_VIVA.md": {
+      "source": "87a8eb0baa09ec8238852192d40c90c72e13cf6cdc59b3c5eda48855c2f5d168",
+      "destination": "90405308d59ea16a03cc7833c647db59c1fde504948c34da9f1503d5fe0c981e"
+    },
+    "Makefile": {
+      "source": "11ec09bb822652bedeada9766284ae4f3df08371aca8773566d6fa85d034ea6e",
+      "destination": "46fefcf706c2a01b031b93033a02f24984180470cf3859aeae8a927ebd6dbbdc"
+    },
+    "README_START_HERE.md": {
+      "source": "df8cf4860a2081e7e83e92f4fdcea34a37378ef0a58ce88f27e73caa90ae88c8",
+      "destination": "98d35fc02b537a021788b08fa95fb1a986021805284f872af7033fd7dd304f58"
+    },
+    "REPORT_TEMPLATE.md": {
+      "source": "7b4998a836d4b4cc6c993009da9f048e500f62331071f602588d4e69293e9dd5",
+      "destination": "9361351d5b0900049ca78ef40ccd4837a2867c7d564e333641f3afb76594e841"
+    },
+    "submission/CEA_FINAL_REPORT.md": {
+      "source": "d5be5b53ac185c46f408651aae97552956d167467e107c4e765ab1684a1aa605",
+      "destination": "15e633c917f991625411a827ac78897a5a29594a77911b017627738d9d33f40b"
+    },
+    "tools/make_submission.py": {
+      "source": "4a0b5929d6be219fc877cbcdee0e8f2924fc3d36a581c223f4dddb79e6954c0e",
+      "destination": "0f532dfcd7ef94e66da456512857fcbdb35fc541a1628963219674ccf9a500b0"
+    },
+    "tools/summarize.py": {
+      "source": "a829ec6f8760da16388297356abf7517dfb4139aa91284e54b89d7615b841f29",
+      "destination": "55deb22f5f87bc3b1199fd9fef94d52a10a1a88444046dfd9672618be6e98607"
+    },
+    "user/mlfqtest.c": {
+      "source": "6a21536701cd26a9eb836caee9d27de45b09650a393254581fdfa74bd0087c0f",
+      "destination": "678ed8928d4749e2b29d20c37a38cc8cf44cbd1df218d74430b27d48ab480f04"
+    },
+    "user/proctest.c": {
+      "source": "228395324fb8d4eccb92a3222c092a3eafa367afec1223aab27d212b8147a4bb",
+      "destination": "f458adda77fee201e427fd8fdbc503b99d6a7b82a778bc3a3f1f6dd90cf3ce7a"
+    },
+    "user/schedcheck.c": {
+      "source": "2c0c6a471c94e22672f58a284841f1345061a9bce1c0824e62ae502c5e1b2355",
+      "destination": "3b7611a603f01a05960434fb239922c28eaa518e79d7b60155bb1856b73b3b6f"
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "trials": {
+    "RR": [
+      {
+        "cpu": [
+          440
+        ],
+        "io": 452,
+        "cpu_ticks": [
+          440
+        ],
+        "io_ticks": 1,
+        "cpu_ms": [
+          44399
+        ],
+        "io_ms": 220,
+        "cpu_sched": [
+          446
+        ],
+        "io_sched": 308,
+        "cpu_final": [
+          0
+        ],
+        "io_final": 0,
+        "wall": 452,
+        "release_wall": 452
+      },
+      {
+        "cpu": [
+          437
+        ],
+        "io": 447,
+        "cpu_ticks": [
+          437
+        ],
+        "io_ticks": 1,
+        "cpu_ms": [
+          44371
+        ],
+        "io_ms": 224,
+        "cpu_sched": [
+          443
+        ],
+        "io_sched": 308,
+        "cpu_final": [
+          0
+        ],
+        "io_final": 0,
+        "wall": 448,
+        "release_wall": 447
+      },
+      {
+        "cpu": [
+          450
+        ],
+        "io": 463,
+        "cpu_ticks": [
+          450
+        ],
+        "io_ticks": 1,
+        "cpu_ms": [
+          45527
+        ],
+        "io_ms": 227,
+        "cpu_sched": [
+          456
+        ],
+        "io_sched": 308,
+        "cpu_final": [
+          0
+        ],
+        "io_final": 0,
+        "wall": 464,
+        "release_wall": 464
+      }
+    ],
+    "MLFQ": [
+      {
+        "cpu": [
+          442
+        ],
+        "io": 29,
+        "cpu_ticks": [
+          438
+        ],
+        "io_ticks": 4,
+        "cpu_ms": [
+          44572
+        ],
+        "io_ms": 187,
+        "cpu_sched": [
+          743
+        ],
+        "io_sched": 311,
+        "cpu_final": [
+          2
+        ],
+        "io_final": 0,
+        "wall": 442,
+        "release_wall": 442
+      },
+      {
+        "cpu": [
+          441
+        ],
+        "io": 35,
+        "cpu_ticks": [
+          439
+        ],
+        "io_ticks": 2,
+        "cpu_ms": [
+          44524
+        ],
+        "io_ms": 190,
+        "cpu_sched": [
+          743
+        ],
+        "io_sched": 308,
+        "cpu_final": [
+          2
+        ],
+        "io_final": 0,
+        "wall": 442,
+        "release_wall": 442
+      },
+      {
+        "cpu": [
+          440
+        ],
+        "io": 24,
+        "cpu_ticks": [
+          439
+        ],
+        "io_ticks": 0,
+        "cpu_ms": [
+          44270
+        ],
+        "io_ms": 173,
+        "cpu_sched": [
+          742
+        ],
+        "io_sched": 307,
+        "cpu_final": [
+          2
+        ],
+        "io_final": 0,
+        "wall": 440,
+        "release_wall": 440
+      }
+    ]
+  },
+  "statistics": {
+    "RR": {
+      "cpu": {
+        "mean": 442.3333333333333,
+        "min": 437,
+        "max": 450,
+        "sd": 6.8068592855540455
+      },
+      "io": {
+        "mean": 454,
+        "min": 447,
+        "max": 463,
+        "sd": 8.18535277187245
+      },
+      "wall": {
+        "mean": 454.6666666666667,
+        "min": 448,
+        "max": 464,
+        "sd": 8.32666399786453
+      },
+      "release_wall": {
+        "mean": 454.3333333333333,
+        "min": 447,
+        "max": 464,
+        "sd": 8.736894948054104
+      }
+    },
+    "MLFQ": {
+      "cpu": {
+        "mean": 441,
+        "min": 440,
+        "max": 442,
+        "sd": 1.0
+      },
+      "io": {
+        "mean": 29.333333333333332,
+        "min": 24,
+        "max": 35,
+        "sd": 5.507570547286102
+      },
+      "wall": {
+        "mean": 441.3333333333333,
+        "min": 440,
+        "max": 442,
+        "sd": 1.1547005383792515
+      },
+      "release_wall": {
+        "mean": 441.3333333333333,
+        "min": 440,
+        "max": 442,
+        "sd": 1.1547005383792515
+      }
+    }
+  },
+  "io_ratio": 15.477272727272728,
+  "cpu_change_percent": -0.30143180105500766
+}

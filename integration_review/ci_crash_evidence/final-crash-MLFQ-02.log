@@ -1,0 +1,39 @@
+Namespace(testrex='crash', q=False)
+Test recovery of log
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+$ 
+kill process group 426
+$ 
+log attempt  1
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+$ 
+kill process group 548
+$ 
+log attempt  2
+mkfs/mkfs fs.img README user/_cat user/_echo user/_forktest user/_grep user/_init user/_kill user/_ln user/_ls user/_mkdir user/_rm user/_sh user/_stressfs user/_usertests user/_grind user/_wc user/_zombie user/_logstress user/_forphan user/_dorphan user/_sync user/_runstatus user/_schedcheck user/_execflip user/_proctest user/_cpubound user/_iobound user/_bench user/_mlfqtest 
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+balloc: first 1324 blocks have been allocated
+balloc: write bitmap block at sector 46
+$ 
+kill process group 670
+$ 
+recovering tail 0 dst 1360
+recovering tail 1 dst 46
+recovering tail 2 dst 1359
+recovering tail 3 dst 1362
+recovering tail 4 dst 1361
+recovering tail 5 dst 1356
+recovering tail 6 dst 1363
+recovering tail 7 dst 35
+recovering tail 8 dst 1364
+recovering tail 9 dst 1365
+recovering tail 10 dst 1366
+recovering tail 11 dst 47
+recovering tail 12 dst 33
+FAIL: match failed ('f5',)

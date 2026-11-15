@@ -1,0 +1,11 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: bench --fail-fork
+runstatus 4c11c7047ae2c780 bench --fail-fork
+bench: invalid arguments (1..4 CPU hogs)
+__XV6_STATUS_4c11c7047ae2c780__=1
+$ 
+HOST FAILURE: guest command failed, status=1: bench --fail-fork

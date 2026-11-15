@@ -1,0 +1,4 @@
+$ 
+HOST COMMAND: echo test
+
+HOST FAILURE: unexpected EOF from QEMU

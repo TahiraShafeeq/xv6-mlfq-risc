@@ -2,18 +2,29 @@ on: [push, pull_request]
 
 jobs:
   linux:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y gcc-riscv64-linux-gnu qemu-system-riscv clang-format bc
-      - run: make fmt && git diff --exit-code
-      - run: make kernel/kernel fs.img
-      - run: ./test-xv6.py usertests
-      - run: ./test-xv6.py crash
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y gcc-riscv64-linux-gnu qemu-system-misc bc
+      - run: python3 -m venv .ci-venv && .ci-venv/bin/pip install clang-format==22.1.5
+      - run: make fmt CLANG_FORMAT=.ci-venv/bin/clang-format && git diff --exit-code
+      - run: QEMU=qemu-system-riscv64 bash tools/run_all.sh --full --output results/runs/ci
+      - run: python3 tools/test_automation.py results/runs/ci --output results/runs/negative-ci
+      # Retain the original full (including slow) and crash regression jobs.
+      - run: python3 test-xv6.py usertests
+      - run: python3 test-xv6.py crash
 
   macos:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: brew install riscv64-elf-gcc
-      - run: make kernel/kernel fs.img
+      - run: brew install riscv64-elf-gcc qemu
+      - run: make SCHED=RR kernel/kernel fs.img
+      - run: QEMU=qemu-system-riscv64 python3 tools/xv6run.py kernel/kernel fs.img 180 "proctest long"
+      - run: make SCHED=MLFQ kernel/kernel fs.img
+      - run: QEMU=qemu-system-riscv64 python3 tools/xv6run.py kernel/kernel fs.img 180 "proctest long"

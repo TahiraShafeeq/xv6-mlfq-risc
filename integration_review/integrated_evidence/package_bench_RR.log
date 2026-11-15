@@ -1,0 +1,15 @@
+
+xv6 kernel is booting
+
+init: starting sh
+$ 
+HOST COMMAND: bench 100000 2 1
+runstatus af852bdb71061b1e bench 100000 2 1
+bench: scheduler = Round-Robin, 1 cpubound(100000) + 1 iobound(2) barrier release
+[cpubound] pid=5 primes=9592 elapsed=0 ticks | cpu_ticks=0 cpu_ms=86 sched=6 final_queue=0 (ticks per queue: Q0=0 Q1=0 Q2=0)
+[iobound ] pid=6 iterations=2 elapsed=15 ticks | cpu_ticks=2 cpu_ms=44 sched=57 final_queue=0 (ticks per queue: Q0=2 Q1=0 Q2=0)
+bench: release wall time = 16 ticks
+bench: total wall time = 17 ticks
+bench: COMPLETE children=2 statuses=0
+__XV6_STATUS_af852bdb71061b1e__=0
+$ HOST VERIFIED: command=bench 100000 2 1 status=0

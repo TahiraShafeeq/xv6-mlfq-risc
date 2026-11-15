@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "stop",
+    "parent_reaped": true,
+    "live_grandchild": false
+  },
+  {
+    "mode": "crash",
+    "parent_reaped": true,
+    "live_grandchild": false
+  }
+]

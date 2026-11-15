@@ -1,0 +1,3 @@
+# Historical source post-fix evidence
+
+These selected reports and six raw benchmark logs were copied byte-for-byte from the previously verified source. Their assertions describe that historical workspace and are not proof of this integration run. Original paths referenced in the reports belong to that workspace; full private manifests and host logs remain available there. Original pre-fix results already tracked under results/ remain unchanged. Current integration results are reported one directory above. The manuscript is a preserved historical draft with one executable path anonymized; report redesign is deferred.

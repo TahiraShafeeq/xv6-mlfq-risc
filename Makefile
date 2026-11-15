@@ -1,3 +1,4 @@
+.DEFAULT_GOAL := kernel/kernel
 K=kernel
 U=user
 
@@ -32,7 +33,7 @@ OBJS = \
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
-#TOOLPREFIX = 
+#TOOLPREFIX =
 
 # Try to infer the correct TOOLPREFIX if not set
 ifndef TOOLPREFIX
@@ -61,7 +62,7 @@ OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
 
 # Deterministic builds.
-DETFLAGS = -ffile-prefix-map=$(CURDIR)=.
+DETFLAGS = "-ffile-prefix-map=$(CURDIR)=."
 
 CFLAGS = -Wall -Werror -Wno-unknown-attributes -O -fno-omit-frame-pointer -ggdb -gdwarf-2
 CFLAGS += $(DETFLAGS)
@@ -81,8 +82,14 @@ CFLAGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-vprintf
 CFLAGS += -I.
 
 # Scheduler selection:  make qemu SCHED=MLFQ (default)  or  make qemu SCHED=RR
-# NOTE: run "make clean" whenever you change SCHED so every file is rebuilt.
+# A content stamp automatically invalidates C objects when the policy changes.
 SCHED ?= MLFQ
+ifeq ($(filter $(SCHED),RR MLFQ),)
+$(error Unsupported SCHED=$(SCHED); choose RR or MLFQ)
+endif
+ifneq ($(words $(SCHED)),1)
+$(error SCHED must be a single policy)
+endif
 CFLAGS += -DSCHED_$(SCHED)
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
 
@@ -96,8 +103,17 @@ endif
 
 LDFLAGS = -z max-page-size=4096
 
+.PHONY: FORCE
+FORCE:
+.sched-config: FORCE
+	@printf '%s\n' '$(SCHED)' > .sched-config.tmp
+	@cmp -s .sched-config.tmp .sched-config || mv .sched-config.tmp .sched-config
+	@rm -f .sched-config.tmp
+$(filter %.o,$(OBJS)): .sched-config
+user/%.o: .sched-config
+
 $K/kernel: $(OBJS) $K/kernel.ld
-	$(LD) $(LDFLAGS) -T $K/kernel.ld -o $K/kernel $(OBJS) 
+	$(LD) $(LDFLAGS) -T $K/kernel.ld -o $K/kernel $(OBJS)
 	$(OBJDUMP) -S $K/kernel > $K/kernel.asm
 	$(OBJDUMP) -t $K/kernel | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $K/kernel.sym
 
@@ -156,24 +172,30 @@ UPROGS=\
 	$U/_forphan\
 	$U/_dorphan\
 	$U/_sync\
+	$U/_runstatus\
+	$U/_schedcheck\
+	$U/_execflip\
 	$U/_proctest\
 	$U/_cpubound\
 	$U/_iobound\
 	$U/_bench\
 	$U/_mlfqtest\
 
+$(ULIB): .sched-config
+$(patsubst user/_%,user/%.o,$(UPROGS)): .sched-config
+
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
 
 -include kernel/*.d user/*.d
 
-clean: 
+clean:
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \
 	*/*.o */*.d */*.asm */*.sym \
 	$K/kernel fs.img \
 	mkfs/mkfs .gdbinit \
         $U/usys.S \
-	$(UPROGS)
+	$(UPROGS) .sched-config .sched-config.tmp
 
 # try to generate a unique GDB port
 GDBPORT = $(shell expr `id -u` % 5000 + 25000)
@@ -210,6 +232,7 @@ check-qemu-version:
 		exit 1; \
 	fi
 
+CLANG_FORMAT ?= clang-format
 .PHONY: fmt
 fmt:
-	clang-format -i $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
+	"$(CLANG_FORMAT)" -i $(wildcard kernel/*.[ch] user/*.[ch] mkfs/*.c)
