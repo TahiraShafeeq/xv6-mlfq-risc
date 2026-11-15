@@ -35,13 +35,12 @@ struct spinlock wait_lock;
 #endif
 
 #ifdef SCHED_MLFQ
-// Time slice (in timer ticks) of each queue.  A process that burns its whole
-// slice without blocking is demoted one level.  Lower queues get longer slices.
+// Demotion allotments (timer charges between actual sleeps). Peers rotate
+// every tick; these are not uninterrupted execution turns.
 static const int quantum[NQUEUE] = {2, 4, 8};
 
-static int rr_next[NQUEUE];       // per-queue round-robin cursor into proc[]
 static struct spinlock boost_lock; // protects last_boost
-static uint last_boost;           // tick count of the last priority boost
+static uint last_boost;            // tick count of the last priority boost
 #endif
 
 // Allocate a page for each process's kernel stack.
@@ -152,11 +151,12 @@ found:
   p->sched_count = 0;
   p->cpu_ticks = 0;
   p->cpu_cycles = 0;
+  p->dispatch_start = 0;
+  p->boosts = 0;
   for (int i = 0; i < NQUEUE; i++)
     p->ticks_at_level[i] = 0;
-  // NOTE: tickslock must NOT be taken here (lock order is tickslock -> p->lock
-  // in clockintr/wakeup).  A plain aligned 32-bit read of ticks is safe.
-  p->ctime = ticks;
+  // Atomic relaxed clock snapshot: never take tickslock under p->lock.
+  p->ctime = ticks_read();
 
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
@@ -467,6 +467,7 @@ priority_boost(void)
     if (p->state != UNUSED) {
       p->priority = 0;
       p->slice_ticks = 0;
+      p->boosts++;
     }
     release(&p->lock);
   }
@@ -479,7 +480,7 @@ boost_due(void)
   int due = 0;
 
   acquire(&boost_lock);
-  uint now = ticks;               // unlocked read of ticks is fine (see allocproc)
+  uint now = ticks_read(); // synchronized load without lock-order inversion
   if (now - last_boost >= BOOST_TICKS) {
     last_boost = now;
     due = 1;
@@ -575,8 +576,9 @@ scheduler(void)
       priority_boost();
 
     for (int level = 0; level < NQUEUE && !found; level++) {
+      int start = c->rr_next[level]; // this hart alone owns its cursor
       for (int i = 0; i < NPROC; i++) {
-        int idx = (rr_next[level] + i) % NPROC;   // round-robin inside a queue
+        int idx = (start + i) % NPROC; // round-robin inside a queue
         p = &proc[idx];
         acquire(&p->lock);
         if (p->state == RUNNABLE && p->priority == level) {
@@ -586,9 +588,11 @@ scheduler(void)
           p->state = RUNNING;
           p->sched_count++;
           c->proc = p;
-          uint64 t0 = r_time();
+          c->rr_next[level] = (idx + 1) % NPROC;
+          p->dispatch_start = r_time();
           swtch(&c->context, &p->context);
-          p->cpu_cycles += r_time() - t0;
+          p->cpu_cycles += r_time() - p->dispatch_start;
+          p->dispatch_start = 0;
 
           // Don't re-enable interrupts on release.
           mycpu()->intena = 0;
@@ -596,10 +600,9 @@ scheduler(void)
           // Process is done running for now.
           // It should have changed its p->state before coming back.
           c->proc = 0;
-          rr_next[level] = (idx + 1) % NPROC;
           found = 1;
           release(&p->lock);
-          break;          // restart from the top queue after every run
+          break; // restart from the top queue after every run
         }
         release(&p->lock);
       }
@@ -614,9 +617,10 @@ scheduler(void)
         p->state = RUNNING;
         p->sched_count++;
         c->proc = p;
-        uint64 t0 = r_time();
+        p->dispatch_start = r_time();
         swtch(&c->context, &p->context);
-        p->cpu_cycles += r_time() - t0;
+        p->cpu_cycles += r_time() - p->dispatch_start;
+        p->dispatch_start = 0;
 
         // Don't re-enable interrupts on release.
         mycpu()->intena = 0;
@@ -898,7 +902,15 @@ kgetprocinfo(int pid, uint64 ui)
 #endif
       info.cpu_ticks = p->cpu_ticks;
       info.sched_count = p->sched_count;
-      info.cpu_time = (uint)(p->cpu_cycles / 1000);   // 0.1 ms units (10 MHz timer)
+      // p->lock serializes snapshots, dispatch start/end and migrations.
+      // RUNNING includes the active interval; completed intervals are counted once.
+      uint64 elapsed = p->cpu_cycles;
+      if (p->state == RUNNING)
+        elapsed += r_time() - p->dispatch_start;
+      info.cpu_time =
+        elapsed / 1000; // 0.1 ms elapsed dispatch time, not cycles
+      info.slice_ticks = p->slice_ticks;
+      info.boosts = p->boosts;
       info.ctime = p->ctime;
       for (int i = 0; i < NQUEUE; i++)
         info.ticks_at_level[i] = p->ticks_at_level[i];
@@ -913,7 +925,8 @@ kgetprocinfo(int pid, uint64 ui)
     return -1;
 
   // copy out without holding any proc lock
-  if (copyout(myproc()->pagetable, myproc()->sz, ui, (char *)&info, sizeof(info)) < 0)
+  if (copyout(myproc()->pagetable, myproc()->sz, ui, (char *)&info,
+              sizeof(info)) < 0)
     return -1;
   return 0;
 }

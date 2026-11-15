@@ -1,4 +1,4 @@
-#include "procinfo.h"   // NQUEUE, struct procinfo
+#include "procinfo.h" // NQUEUE, struct procinfo
 
 // Saved registers for kernel context switches.
 struct context {
@@ -25,6 +25,7 @@ struct cpu {
   struct proc *proc;      // The process running on this cpu, or null.
   struct context context; // swtch() here to enter scheduler().
   int noff;               // Depth of push_off() nesting.
+  int rr_next[NQUEUE];    // only this CPU scheduler accesses these cursors
   int intena;             // Were interrupts enabled before push_off()?
 };
 
@@ -92,13 +93,15 @@ struct proc {
   int pid;              // Process ID
 
   // MLFQ scheduling + accounting (protected by p->lock)
-  int priority;                 // current queue level: 0 (highest) .. NQUEUE-1
-  int slice_ticks;              // ticks used in current slice (reset when it blocks)
-  uint sched_count;             // how many times the scheduler has run this proc
-  uint cpu_ticks;               // total timer ticks charged
-  uint64 cpu_cycles;            // total CPU time in timer cycles (rdtime units)
-  uint ctime;                   // creation time (ticks)
-  uint ticks_at_level[NQUEUE];  // ticks spent at each level
+  int priority;          // current queue level: 0 (highest) .. NQUEUE-1
+  int slice_ticks;       // ticks used in current slice (reset when it blocks)
+  uint sched_count;      // how many times the scheduler has run this proc
+  uint cpu_ticks;        // total timer ticks charged
+  uint64 dispatch_start; // rdtime at active dispatch start, under p->lock
+  uint boosts;           // promotions applied to this process
+  uint64 cpu_cycles;     // total CPU time in timer cycles (rdtime units)
+  uint ctime;            // creation time (ticks)
+  uint ticks_at_level[NQUEUE]; // ticks spent at each level
 
   // wait_lock must be held when using this:
   struct proc *parent; // Parent process
